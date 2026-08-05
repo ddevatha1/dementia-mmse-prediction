@@ -1,0 +1,37 @@
+# Core data / ML stack
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+lightgbm>=4.0
+optuna>=3.0
+joblib>=1.3
+
+# Reading DementiaBank Pitt-data.xlsx (Excel format)
+openpyxl>=3.1
+
+# NLP / embeddings
+sentence-transformers>=2.2
+transformers>=4.30
+spacy>=3.6
+# After installing spacy, download the English pipeline used by
+# preprocessing.py / features.py:
+#   python -m spacy download en_core_web_sm
+
+# Coreference resolution (used by a subset of features in features.py)
+fastcoref
+
+# Deep learning (LSTM baseline only — not required for the main
+# LightGBM pipeline)
+torch>=2.0
+
+# Plotting
+matplotlib>=3.7
+seaborn>=0.12
+
+# -----------------------------------------------------------------------------
+# NOTE: exact version numbers were not verified against a known-working
+# local environment (the authors' local virtual environments were not in a
+# reproducible state at the time this file was prepared). These are
+# reasonable, mutually-compatible minimum versions rather than pinned
+# exact releases. If you hit an incompatibility, please open an issue.
+# -----------------------------------------------------------------------------

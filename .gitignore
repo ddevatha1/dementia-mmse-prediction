@@ -1,0 +1,92 @@
+# =============================================================================
+# Restricted DementiaBank Pitt Corpus data and anything derived from it.
+# This project uses controlled-access clinical data that MUST NEVER be
+# committed to this repository, in any form, at any time. See README.md
+# and docs/REPRODUCIBILITY.md for the legal access process.
+# =============================================================================
+
+# Raw transcripts / corpus data
+Pitt/
+Pitt-data.xlsx
+*.cha
+*.cdc
+
+# Any local data directory a researcher creates while reproducing results
+data/
+raw_data/
+corpus/
+
+# Patient-level / per-participant derived files, wherever they appear
+patient_visits_dataframe.*
+sequence_list.json
+training_samples.json
+test_predictions.csv
+oof_predictions.csv
+*predictions*.csv
+*predictions*.json
+*_patient_*.csv
+*_patient_*.json
+
+# Broad data-file patterns (safe, non-code artifacts we DO want, like
+# results/*.csv or results/*.json, are explicitly whitelisted below via
+# their tracked paths in this repo's initial commit; anything new
+# matching these patterns must be reviewed manually before committing)
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# Generated embeddings that could encode per-patient information
+*embeddings*.npy
+*embeddings*.pkl
+*embeddings*.json
+
+# Trained model weights (fit on restricted patient data; do not
+# redistribute — re-train locally using the provided scripts instead)
+*.pkl
+*.pt
+*.pth
+*.bin
+*.whl
+*.h5
+*.ckpt
+
+# Secrets / credentials
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials.*
+config.local.*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.venv/
+research/
+coref/
+train_env/
+train_env311/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+!results/*.log

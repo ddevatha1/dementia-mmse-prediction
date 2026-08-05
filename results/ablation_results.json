@@ -1,0 +1,117 @@
+{
+  "n_samples": 173,
+  "n_patients": 126,
+  "group_a_feature_source_ablations": {
+    "Linguistic features only": {
+      "R2_mean": 0.11793707283600816,
+      "R2_sd": 0.13978852601498495,
+      "RMSE": 6.382511904548154,
+      "MAE": 4.914803950153814,
+      "Pearson_r": 0.42940192564443336
+    },
+    "SBERT embeddings only": {
+      "R2_mean": 0.45751721155611175,
+      "R2_sd": 0.1703172536101452,
+      "RMSE": 4.944605289796008,
+      "MAE": 3.905777610703545,
+      "Pearson_r": 0.6987540484212112
+    },
+    "Clinical/demographic features only": {
+      "R2_mean": 0.7155416539612446,
+      "R2_sd": 0.07983310511307068,
+      "RMSE": 3.5610403658121164,
+      "MAE": 2.523384763435522,
+      "Pearson_r": 0.8585197855040005
+    },
+    "Speech (Linguistic + SBERT)": {
+      "R2_mean": 0.43716197542149116,
+      "R2_sd": 0.18042201206009853,
+      "RMSE": 5.03792642843559,
+      "MAE": 3.8001899160118207,
+      "Pearson_r": 0.6829670885928372
+    },
+    "Clinical + SBERT": {
+      "R2_mean": 0.7585777640025935,
+      "R2_sd": 0.08586527929921116,
+      "RMSE": 3.2618583731041335,
+      "MAE": 2.4239325322294065,
+      "Pearson_r": 0.8801686417904812
+    },
+    "All features combined": {
+      "R2_mean": 0.7400433534850605,
+      "R2_sd": 0.08013736065298094,
+      "RMSE": 3.3910064018549244,
+      "MAE": 2.413403463461146,
+      "Pearson_r": 0.8686184913520029
+    },
+    "All features, no longitudinal history": {
+      "R2_mean": 0.7401599019961351,
+      "R2_sd": 0.07667614723065168,
+      "RMSE": 3.39374130392008,
+      "MAE": 2.448391257992332,
+      "Pearson_r": 0.8683659104231474
+    }
+  },
+  "group_b_full_pipeline_ablations": {
+    "with_pruning": {
+      "label": "Full pipeline WITH top-K pruning",
+      "use_pruning": true,
+      "n_features": 20,
+      "n_features_with_bins": 40,
+      "optuna_trials": 40,
+      "optuna_best_cv_r2": 0.8207337057548937,
+      "single_model": {
+        "R2_mean": 0.8207337057548937,
+        "R2_sd": 0.034111488002220434
+      },
+      "ensemble": {
+        "R2_mean": 0.9479304359526461,
+        "R2_sd": 0.009996915887911689
+      },
+      "oof_metrics": {
+        "R2": 0.8291688807517679,
+        "RMSE": 2.828278456070138,
+        "MAE": 1.9479231110897612,
+        "Pearson_r": 0.9105914131095433
+      },
+      "runtime_sec": 56.34886574745178
+    },
+    "without_pruning": {
+      "label": "Full pipeline WITHOUT pruning (all uncorrelated features)",
+      "use_pruning": false,
+      "n_features": 53,
+      "n_features_with_bins": 106,
+      "optuna_trials": 40,
+      "optuna_best_cv_r2": 0.8068776431334145,
+      "single_model": {
+        "R2_mean": 0.8068776431334145,
+        "R2_sd": 0.03320901388220211
+      },
+      "ensemble": {
+        "R2_mean": 0.9095679231310145,
+        "R2_sd": 0.017939397078869837
+      },
+      "oof_metrics": {
+        "R2": 0.8117661731622939,
+        "RMSE": 2.9688448897438193,
+        "MAE": 2.086959802392218,
+        "Pearson_r": 0.9016784160829995
+      },
+      "runtime_sec": 63.625412940979004
+    }
+  },
+  "longitudinal_feature_names_removed": [
+    "embedding_variance_delta",
+    "global_coherence_delta",
+    "adjacent_cosine_sim_delta",
+    "topic_drift_delta",
+    "mattr_delta",
+    "mean_sentence_length_delta",
+    "inter_sent_repetition_delta",
+    "generic_word_rate_delta",
+    "n_visits",
+    "time_to_target_last",
+    "avg_visit_gap",
+    "observation_span"
+  ]
+}

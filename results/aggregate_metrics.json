@@ -1,0 +1,31 @@
+{
+  "description": "Cohort-level aggregate metrics only. Contains no patient identifiers, individual predictions, or per-sample records. Numbers here match the values reported in the manuscript.",
+  "dataset": {
+    "n_patients": 126,
+    "n_prediction_samples": 173,
+    "note": "126 patients (69 Dementia cohort, 57 Control cohort) yielding 173 longitudinal prediction samples. See manuscript Methods for full cohort construction."
+  },
+  "main_pipeline": {
+    "model": "LightGBM (gradient-boosted regression)",
+    "evaluation_protocol": "5-fold patient-grouped GroupKFold cross-validation; out-of-fold predictions over all 173 samples; no held-out test set",
+    "hyperparameter_search": "Optuna, Tree-structured Parzen Estimator, 200 trials, objective = mean validation R2 across the 5-fold split",
+    "R2_mean": 0.840,
+    "R2_std": 0.015,
+    "R2_per_fold": [0.854, 0.812, 0.843, 0.851, 0.840],
+    "RMSE": 2.75,
+    "MAE": 2.02,
+    "Pearson_r": 0.917
+  },
+  "ablation_feature_source_summary": {
+    "description": "Headline rows from the feature-source ablation (fixed, untuned LightGBM; same 5-fold GroupKFold protocol). Full per-row detail, including all seven feature-subset combinations, is in ablation_results.json.",
+    "clinical_demographic_only_R2": 0.716,
+    "sbert_embeddings_only_R2": 0.458,
+    "linguistic_features_only_R2": 0.118,
+    "clinical_plus_sbert_R2": 0.759,
+    "note": "Clinical + SBERT was the best-performing feature subset in this ablation, consistent with the manuscript's framing of speech representations as complementary to, rather than a replacement for, clinical variables. See manuscript Results and Discussion for full interpretation and statistical caveats (these are point estimates from 5-fold CV, not formally significance-tested)."
+  },
+  "known_limitations": [
+    "Correlation-based pruning, permutation-importance feature selection, PCA, and the Optuna hyperparameter search were each performed once on the full dataset rather than refit within nested inner folds, which may introduce a modest optimistic bias (see manuscript Methods and docs/REPRODUCIBILITY.md).",
+    "No external validation cohort; results are from a single corpus (DementiaBank Pitt)."
+  ]
+}
